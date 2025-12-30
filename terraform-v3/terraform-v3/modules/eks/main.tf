@@ -170,8 +170,7 @@ resource "aws_eks_addon" "vpc_cni" {
 
 # Launch Template for Node Groups
 resource "aws_launch_template" "node" {
-  count = var.use_launch_template ? 1 : 0
-  for_each = var.node_groups
+  for_each = var.use_launch_template ? var.node_groups : {}
 
   name_prefix = "${var.cluster_name}-${each.key}-"
   description = "Launch template for ${var.cluster_name} ${each.key} node group"
